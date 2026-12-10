@@ -1,0 +1,32 @@
+{
+  "inventory": [
+    {"sku": "SKU-1001", "name": "Organic Whole Milk 1 gal", "warehouse": "DAL-01", "on_hand": 420, "reorder_point": 300, "unit_cost": 3.10},
+    {"sku": "SKU-1002", "name": "Large Brown Eggs 12 ct", "warehouse": "DAL-01", "on_hand": 95, "reorder_point": 200, "unit_cost": 2.45},
+    {"sku": "SKU-1003", "name": "Sourdough Bread Loaf", "warehouse": "DAL-02", "on_hand": 60, "reorder_point": 80, "unit_cost": 1.90},
+    {"sku": "SKU-1004", "name": "Bananas (lb)", "warehouse": "HOU-01", "on_hand": 1250, "reorder_point": 600, "unit_cost": 0.32},
+    {"sku": "SKU-1005", "name": "Greek Yogurt 32 oz", "warehouse": "HOU-01", "on_hand": 0, "reorder_point": 120, "unit_cost": 4.05},
+    {"sku": "SKU-1006", "name": "Cold Brew Coffee 48 oz", "warehouse": "AUS-01", "on_hand": 310, "reorder_point": 150, "unit_cost": 5.20}
+  ],
+  "sales_history": {
+    "SKU-1001": [380, 402, 395, 410, 428, 415, 440, 452],
+    "SKU-1002": [210, 198, 225, 240, 232, 250, 262, 270],
+    "SKU-1003": [75, 80, 72, 78, 85, 90, 88, 94],
+    "SKU-1004": [900, 880, 940, 910, 960, 985, 1005, 990],
+    "SKU-1005": [130, 128, 140, 135, 150, 148, 155, 160],
+    "SKU-1006": [120, 118, 125, 130, 128, 135, 142, 140]
+  },
+  "orders": [
+    {"order_id": "PO-5001", "supplier": "Prairie Dairy Co", "sku": "SKU-1001", "qty": 600, "status": "in_transit", "eta": "2026-12-12", "promised": "2026-12-12"},
+    {"order_id": "PO-5002", "supplier": "Sunrise Farms", "sku": "SKU-1002", "qty": 500, "status": "delayed", "eta": "2026-12-16", "promised": "2026-12-10"},
+    {"order_id": "PO-5003", "supplier": "Hill Country Bakery", "sku": "SKU-1003", "qty": 200, "status": "delivered", "eta": "2026-12-05", "promised": "2026-12-06"},
+    {"order_id": "PO-5004", "supplier": "Gulf Fresh Produce", "sku": "SKU-1004", "qty": 2000, "status": "processing", "eta": "2026-12-14", "promised": "2026-12-14"},
+    {"order_id": "PO-5005", "supplier": "Lone Star Creamery", "sku": "SKU-1005", "qty": 400, "status": "delayed", "eta": "2026-12-18", "promised": "2026-12-11"}
+  ],
+  "faq": [
+    {"q": "What is a reorder point?", "a": "The reorder point is the stock level that triggers a new purchase order. When on-hand stock drops to or below it, we reorder so we do not run out before the next delivery arrives."},
+    {"q": "What is safety stock?", "a": "Safety stock is extra inventory kept to cover surprise demand spikes or late deliveries."},
+    {"q": "How do I escalate a delayed purchase order?", "a": "Contact the supplier account manager first. If the new ETA is more than 3 days past the promised date, raise it with the category buyer and log it in the supplier scorecard."},
+    {"q": "What does lead time mean?", "a": "Lead time is the number of days between placing a purchase order and receiving the goods at the warehouse."},
+    {"q": "How is the demand forecast calculated?", "a": "The forecast uses a moving average of recent weekly sales plus the recent trend, so it reacts to growth or decline in demand."}
+  ]
+}

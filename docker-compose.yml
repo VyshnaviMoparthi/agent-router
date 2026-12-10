@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    image: agent-router:local
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AGENT_ROUTER_ENVIRONMENT: dev
+    restart: unless-stopped
