@@ -1,5 +1,8 @@
 # Agent Router
 
+[![CI](https://github.com/VyshnaviMoparthi/agent-router/actions/workflows/ci.yml/badge.svg)](https://github.com/VyshnaviMoparthi/agent-router/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/VyshnaviMoparthi/agent-router/actions/workflows/codeql.yml/badge.svg)](https://github.com/VyshnaviMoparthi/agent-router/actions/workflows/codeql.yml)
+
 A production-ready **multi-agent service** for supply chain questions. A routing agent reads each
 message and sends it to the right specialist agent. Each specialist plans tool calls, runs them
 safely, and writes the answer.
@@ -167,6 +170,10 @@ make test        # pytest with coverage
 - Sessions and rate limits are in memory, so they are per replica. For more than one replica,
   move them to Redis (same interface).
 - The data store reads a JSON file. In a real setup, point it to your warehouse / ERP APIs.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch, pull request and release workflow.
 
 ## License
 
