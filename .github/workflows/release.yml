@@ -68,5 +68,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists (created in the UI); leaving it as is."
+            exit 0
+          fi
           gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag \
             --notes "Docker image: \`ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_REF_NAME#v}\`"
