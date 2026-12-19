@@ -3,7 +3,7 @@
 [![CI](https://github.com/VyshnaviMoparthi/agent-router/actions/workflows/ci.yml/badge.svg)](https://github.com/VyshnaviMoparthi/agent-router/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/VyshnaviMoparthi/agent-router/actions/workflows/codeql.yml/badge.svg)](https://github.com/VyshnaviMoparthi/agent-router/actions/workflows/codeql.yml)
 
-A production-ready **multi-agent service** for supply chain questions. A routing agent reads each
+A production-style **multi-agent service** for supply chain questions. A routing agent reads each
 message and sends it to the right specialist agent. Each specialist plans tool calls, runs them
 safely, and writes the answer.
 
@@ -51,7 +51,7 @@ flowchart LR
 5. **Agent** writes the answer from tool results only (LLM, or a template if the LLM is off).
 6. **Orchestrator** saves the turn to the session and records trace spans and metrics.
 
-### Production features
+### What's built in
 
 | Area | What's included |
 | --- | --- |
@@ -165,11 +165,15 @@ make typecheck   # mypy --strict
 make test        # pytest with coverage
 ```
 
-## Scaling notes
+## Limitations
 
-- Sessions and rate limits are in memory, so they are per replica. For more than one replica,
-  move them to Redis (same interface).
-- The data store reads a JSON file. In a real setup, point it to your warehouse / ERP APIs.
+This is a portfolio project. It hasn't run in production or with real users.
+
+- Sessions and rate limits are in memory, so they're per replica. For more than one replica,
+  they'd need to move to Redis (same interface).
+- The data is a small sample JSON file, not a real warehouse or ERP system.
+- In offline mode the router uses keywords and entity patterns, so it only handles the kinds of
+  questions it was written for. The LLM mode is more flexible but hasn't been evaluated on real traffic.
 
 ## Contributing
 
